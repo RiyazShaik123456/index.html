@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Riyaz Shaik | Full Stack Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#07111f;
+    --card:#0d1b2a;
+    --surface:#132238;
+    --text:#ffffff;
+    --muted:#9db1c7;
+    --primary:#3b82f6;
+    --primary-light:#60a5fa;
+    --border:rgba(255,255,255,.08);
+    --shadow:0 20px 50px rgba(0,0,0,.35);
+}
+
+.light{
+    --bg:#f7f9fc;
+    --card:#ffffff;
+    --surface:#f2f5fa;
+    --text:#0f172a;
+    --muted:#475569;
+    --primary:#2563eb;
+    --primary-light:#3b82f6;
+    --border:rgba(15,23,42,.08);
+    --shadow:0 20px 50px rgba(0,0,0,.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    transition:.3s ease;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at top right, rgba(59,130,246,.18), transparent 30%),
+    radial-gradient(circle at bottom left, rgba(96,165,250,.12), transparent 30%);
+    pointer-events:none;
+}
+
+.container{
+    width:min(1180px,92%);
+    margin:auto;
+}
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    backdrop-filter:blur(16px);
+    background:rgba(0,0,0,.15);
+    border-bottom:1px solid var(--border);
+}
+
+.nav-wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+}
+
+.logo{
+    font-size:1.25rem;
+    font-weight:800;
+}
+
+.logo span{
+    color:var(--primary);
+}
+
+.nav-links{
+    display:flex;
+    gap:24px;
+    align-items:center;
+}
+
+.nav-links a{
+    color:var(--text);
+    text-decoration:none;
+    font-size:.95rem;
+}
+
+.toggle{
+    border:none;
+    background:var(--surface);
+    color:var(--text);
+    padding:10px 14px;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:60px;
+    align-items:center;
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 14px;
+    border-radius:999px;
+    background:rgba(59,130,246,.12);
+    color:var(--primary-light);
+    margin-bottom:20px;
+    font-size:.85rem;
+}
+
+.hero h1{
+    font-size:clamp(2.8rem,6vw,5rem);
+    line-height:1;
+    margin-bottom:16px;
+}
+
+.hero h1 span{
+    color:var(--primary);
+}
+
+.hero p{
+    color:var(--muted);
+    font-size:1.08rem;
+    line-height:1.8;
+}
+
+.btns{
+    margin-top:32px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    text-decoration:none;
+    padding:14px 24px;
+    border-radius:14px;
+    font-weight:600;
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:white;
+}
+
+.btn-secondary{
+    border:1px solid var(--border);
+    color:var(--text);
+}
+
+.photo{
+    display:flex;
+    justify-content:center;
+}
+
+.photo img{
+    width:340px;
+    height:340px;
+    object-fit:cover;
+    border-radius:32px;
+    border:4px solid rgba(59,130,246,.25);
+    box-shadow:var(--shadow);
+}
+
+section{
+    padding:90px 0;
+}
+
+.section-title{
+    font-size:2rem;
+    margin-bottom:40px;
+}
+
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:28px;
+    box-shadow:var(--shadow);
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:20px;
+}
+
+.info-item h4{
+    margin-bottom:8px;
+    color:var(--primary-light);
+}
+
+.timeline{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+}
+
+.timeline .card h3{
+    margin-bottom:8px;
+}
+
+.timeline .card p{
+    color:var(--muted);
+}
+
+.timeline ul{
+    margin-top:14px;
+    padding-left:20px;
+}
+
+.timeline li{
+    margin:8px 0;
+}
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+}
+
+.skill{
+    padding:12px 18px;
+    border-radius:999px;
+    background:var(--surface);
+    border:1px solid var(--border);
+}
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:24px;
+}
+
+.project-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:24px;
+    transition:.3s;
+}
+
+.project-card:hover{
+    transform:translateY(-8px);
+}
+
+.project-card h3{
+    margin-bottom:10px;
+}
+
+.project-card p{
+    color:var(--muted);
+    line-height:1.7;
+}
+
+.contact{
+    text-align:center;
+}
+
+.contact-links{
+    margin-top:25px;
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+.contact-links a{
+    text-decoration:none;
+    color:white;
+    background:var(--primary);
+    padding:14px 22px;
+    border-radius:14px;
+}
+
+footer{
+    padding:40px 0;
+    text-align:center;
+    color:var(--muted);
+}
+
+.reveal{
+    opacity:0;
+    transform:translateY(30px);
+    transition:all .8s ease;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@media(max-width:900px){
+
+.hero-grid{
+    grid-template-columns:1fr;
+    text-align:center;
+}
+
+.photo{
+    order:-1;
+}
+
+.nav-links{
+    display:none;
+}
+
+.btns{
+    justify-content:center;
+}
+
+.photo img{
+    width:260px;
+    height:260px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="container nav-wrap">
+<div class="logo">Riyaz<span>.</span></div>
+
+<div class="nav-links">
+<a href="#about">About</a>
+<a href="#experience">Experience</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+<button class="toggle" id="themeToggle">🌙</button>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="container hero-grid">
+
+<div>
+<div class="badge">Available for Full Stack & Software Engineering Roles</div>
+
+<h1>
+Hi, I'm <span>Riyaz Shaik</span>
+</h1>
+
+<p>
+Full Stack Developer at Booking Holdings, passionate about building scalable web applications,
+modern SaaS platforms, and high-performance user experiences using React, TypeScript,
+JavaScript, backend technologies, APIs, databases, and cloud platforms.
+</p>
+
+<div class="btns">
+<a href="#projects" class="btn btn-primary">View Projects</a>
+<a href="mailto:shaikriyaz53143@gmail.com" class="btn btn-secondary">Contact Me</a>
+</div>
+</div>
+
+<div class="photo">
+<img src="https://res.cloudinary.com/dlz1itr4s/image/upload/v1782418148/RIYAZ_PROFILE_PIC_rdfkaa.jpg" alt="Riyaz Shaik">
+</div>
+
+</div>
+</section>
+
+<section id="about">
+<div class="container reveal">
+
+<h2 class="section-title">About</h2>
+
+<div class="card">
+<p style="line-height:1.9;color:var(--muted);">
+I am a Full Stack Developer currently working at Booking Holdings.
+I enjoy designing modern web applications, building enterprise SaaS features,
+developing scalable frontend architectures, and solving complex engineering challenges.
+My focus includes React, TypeScript, backend systems, cloud technologies, and software architecture.
+</p>
+
+<div class="about-grid" style="margin-top:30px;">
+
+<div class="info-item">
+<h4>Location</h4>
+<p>Bengaluru, India</p>
+</div>
+
+<div class="info-item">
+<h4>Email</h4>
+<p>shaikriyaz53143@gmail.com</p>
+</div>
+
+<div class="info-item">
+<h4>LinkedIn</h4>
+<p>linkedin.com/in/shaikriyaz123</p>
+</div>
+
+<div class="info-item">
+<h4>Role</h4>
+<p>Full Stack Developer</p>
+</div>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="experience">
+<div class="container reveal">
+
+<h2 class="section-title">Experience</h2>
+
+<div class="timeline">
+
+<div class="card">
+<h3>Software Engineer • Booking Holdings</h3>
+<p>June 2025 – Present</p>
+
+<ul>
+<li>Built enterprise SaaS platform features used by internal and customer-facing products.</li>
+<li>Architected scalable React + JavaScript systems for improved maintainability.</li>
+<li>Collaborated across engineering teams to deliver high-quality production software.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Analyst • KPMG</h3>
+<p>September 2024 – January 2025</p>
+
+<ul>
+<li>Supported enterprise business operations and technology initiatives.</li>
+<li>Worked with stakeholders to streamline workflows and reporting processes.</li>
+<li>Contributed to analysis and operational improvements.</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section id="skills">
+<div class="container reveal">
+
+<h2 class="section-title">Skills</h2>
+
+<div class="skills">
+
+<div class="skill">JavaScript</div>
+<div class="skill">TypeScript</div>
+<div class="skill">React</div>
+<div class="skill">Node.js</div>
+<div class="skill">Express.js</div>
+<div class="skill">HTML5</div>
+<div class="skill">CSS3</div>
+<div class="skill">REST APIs</div>
+<div class="skill">MongoDB</div>
+<div class="skill">SQL</div>
+<div class="skill">Git</div>
+<div class="skill">GitHub</div>
+<div class="skill">Frontend Architecture</div>
+<div class="skill">SaaS Development</div>
+<div class="skill">Cloud Computing</div>
+<div class="skill">System Design</div>
+
+</div>
+
+</div>
+</section>
+
+<section id="projects">
+<div class="container reveal">
+
+<h2 class="section-title">Projects</h2>
+
+<div class="projects">
+
+<div class="project-card">
+<h3>GitHub Portfolio Projects</h3>
+<p>
+Projects automatically sourced from GitHub profile:
+github.com/RiyazShaik123456
+</p>
+</div>
+
+<div class="project-card">
+<h3>Enterprise SaaS Systems</h3>
+<p>
+Developed scalable enterprise-grade SaaS capabilities with modern React and TypeScript architecture patterns.
+</p>
+</div>
+
+<div class="project-card">
+<h3>Full Stack Applications</h3>
+<p>
+Built responsive web applications integrating frontend experiences, backend APIs, databases, and cloud services.
+</p>
+</div>
+
+<div class="project-card">
+<h3>Modern Web Platforms</h3>
+<p>
+Focused on performance, accessibility, scalability, maintainability, and production-ready engineering practices.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="container reveal">
+
+<h2 class="section-title">Education</h2>
+
+<div class="card">
+<h3>B.Tech</h3>
+<p style="margin-top:10px;color:var(--muted);">
+Yogi Vemana University • 2021
+</p>
+</div>
+
+</div>
+</section>
+
+<section id="contact">
+<div class="container reveal contact">
+
+<h2 class="section-title">Let's Connect</h2>
+
+<p style="color:var(--muted);max-width:700px;margin:auto;">
+Open to software engineering, full stack development, and modern web platform opportunities.
+</p>
+
+<div class="contact-links">
+
+<a href="mailto:shaikriyaz53143@gmail.com">Email</a>
+
+<a href="https://www.linkedin.com/in/shaikriyaz123/" target="_blank">
+LinkedIn
+</a>
+
+<a href="https://github.com/RiyazShaik123456" target="_blank">
+GitHub
+</a>
+
+</div>
+
+</div>
+</section>
+
+<footer>
+<div class="container">
+© 2026 Riyaz Shaik • Full Stack Developer
+</div>
+</footer>
+
+<script>
+
+const toggle=document.getElementById('themeToggle');
+
+toggle.addEventListener('click',()=>{
+document.body.classList.toggle('light');
+toggle.textContent=
+document.body.classList.contains('light')
+?'☀️'
+:'🌙';
+});
+
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('active');
+}
+});
+},{
+threshold:.15
+});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>

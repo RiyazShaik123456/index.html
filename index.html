@@ -382,7 +382,7 @@ JavaScript, backend technologies, APIs, databases, and cloud platforms.
 </div>
 
 <div class="photo">
-<img src="https://res.cloudinary.com/dlz1itr4s/image/upload/v1782418148/RIYAZ_PROFILE_PIC_rdfkaa.jpg" alt="Riyaz Shaik">
+<img src="https://asset.cloudinary.com/dlz1itr4s/1f03ef81b1464c39b24c28d566443fac" alt="Riyaz Shaik">
 </div>
 
 </div>
@@ -395,10 +395,7 @@ JavaScript, backend technologies, APIs, databases, and cloud platforms.
 
 <div class="card">
 <p style="line-height:1.9;color:var(--muted);">
-I am a Full Stack Developer currently working at Booking Holdings.
-I enjoy designing modern web applications, building enterprise SaaS features,
-developing scalable frontend architectures, and solving complex engineering challenges.
-My focus includes React, TypeScript, backend systems, cloud technologies, and software architecture.
+I'm Riyaz Shaik, a Data Scientist in Bengaluru specialising in Generative AI, Agentic AI, LLMs and RAG. At Randstad (client: Booking Holdings) I build GenAI applications: an enterprise document Q&A chatbot and a retrieval system for software epics and user stories. The second one uses agentic RAG with query routing, deciding whether to answer from company documents or straight from the LLM. Before that, at KPMG, I built a machine learning model that predicted Amazon prices and ran automatically every hour. I'm comfortable with Python end to end, from data cleaning and model evaluation to deployment, and I also have exposure to backend, DevOps and MLOps. I enjoy taking an idea from prototype to something people actually use.
 </p>
 
 <div class="about-grid" style="margin-top:30px;">
@@ -420,7 +417,7 @@ My focus includes React, TypeScript, backend systems, cloud technologies, and so
 
 <div class="info-item">
 <h4>Role</h4>
-<p>Full Stack Developer</p>
+<p> Data Scientist (GenAI and Agebtic AI) </p>
 </div>
 
 </div>
@@ -441,9 +438,9 @@ My focus includes React, TypeScript, backend systems, cloud technologies, and so
 <p>June 2025 – Present</p>
 
 <ul>
-<li>Built enterprise SaaS platform features used by internal and customer-facing products.</li>
-<li>Architected scalable React + JavaScript systems for improved maintainability.</li>
-<li>Collaborated across engineering teams to deliver high-quality production software.</li>
+<li>Developed an enterprise RAG chatbot that retrieves and summarises answers from PDF and Word documents stored in Azure Blob Storage, using LangChain, OpenAI embeddings and Azure OpenAI.</li>
+<li>Designed an agentic RAG query-routing pipeline that sends each question to vector retrieval over software epics and user stories or to a general LLM response, depending on the question.</li>
+<li>Partnered with Scrum Masters, Product Owners and Architects to structure epics and user stories for accurate, context-aware retrieval.</li>
 </ul>
 </div>
 
@@ -452,9 +449,9 @@ My focus includes React, TypeScript, backend systems, cloud technologies, and so
 <p>September 2024 – January 2025</p>
 
 <ul>
-<li>Supported enterprise business operations and technology initiatives.</li>
-<li>Worked with stakeholders to streamline workflows and reporting processes.</li>
-<li>Contributed to analysis and operational improvements.</li>
+<li>Trained and evaluated a Random Forest Regressor with Scikit-learn, measuring performance with MAE, MSE and R-squared.</li>
+<li>Cleaned and prepared the dataset with Python, SQL, Pandas and NumPy for model training and evaluation.</li>
+<li> Automated the pipeline end to end: the model ran every hour and its predictions updated Amazon selling prices without manual work. </li>
 </ul>
 </div>
 
@@ -470,23 +467,43 @@ My focus includes React, TypeScript, backend systems, cloud technologies, and so
 
 <div class="skills">
 
-<div class="skill">JavaScript</div>
-<div class="skill">TypeScript</div>
-<div class="skill">React</div>
-<div class="skill">Node.js</div>
-<div class="skill">Express.js</div>
-<div class="skill">HTML5</div>
-<div class="skill">CSS3</div>
-<div class="skill">REST APIs</div>
-<div class="skill">MongoDB</div>
+<div class="skill">Python</div>
 <div class="skill">SQL</div>
+<div class="skill">Generative AI</div>
+<div class="skill">Agentic AI</div>
+<div class="skill">LLMs</div>
+<div class="skill">RAG</div>
+<div class="skill">LangChain</div>
+<div class="skill">Azure OpenAI</div>
+<div class="skill">OpenAI API</div>
+<div class="skill">Prompt Engineering</div>
+<div class="skill">NLP</div>
+<div class="skill">Machine Learning</div>
+<div class="skill">Scikit-learn</div>
+<div class="skill">Pandas</div>
+<div class="skill">NumPy</div>
+<div class="skill">Vector Search</div>
+<div class="skill">Azure Cosmos DB</div>
 <div class="skill">Git</div>
-<div class="skill">GitHub</div>
-<div class="skill">Frontend Architecture</div>
-<div class="skill">SaaS Development</div>
-<div class="skill">Cloud Computing</div>
-<div class="skill">System Design</div>
-
+<div class="skill">LangGraph</div>
+<div class="skill">CrewAI</div>
+<div class="skill">FAISS</div>
+<div class="skill">Hugging Face</div>
+<div class="skill">FastAPI</div>
+<div class="skill">Docker</div>
+<div class="skill">Random Forest</div>
+<div class="skill">Regression</div>
+<div class="skill">Feature Engineering</div>
+<div class="skill">Model Evaluation</div>
+<div class="skill">OpenAI Embeddings</div>
+<div class="skill">Agentic RAG</div>
+<div class="skill">Query Routing</div>
+<div class="skill">Azure Blob Storage</div>
+<div class="skill">Matplotlib</div>
+<div class="skill">Jupyter Notebook</div>
+<div class="skill">Cron Automation</div>
+<div class="skill">Text Preprocessing</div>
+    
 </div>
 
 </div>
@@ -500,36 +517,85 @@ My focus includes React, TypeScript, backend systems, cloud technologies, and so
 <div class="projects">
 
 <div class="project-card">
-<h3>GitHub Portfolio Projects</h3>
+<h3>Enterprise RAG-Based Q&A Chatbot</h3>
+<p class="role">Randstad · Client: Booking Holdings</p>
 <p>
-Projects automatically sourced from GitHub profile:
-github.com/RiyazShaik123456
+A GenAI chatbot that gives summarised, real-time answers from enterprise documents.
 </p>
+<ul>
+<li>Extracted text from PDF and Word files in Azure Blob Storage and cleaned it before chunking.</li>
+<li>Designed the chunking strategy so documents embed efficiently and retrieve cleanly.</li>
+<li>Created embeddings with OpenAI Embeddings, stored them in Azure Cosmos DB and retrieved the best chunks with vector similarity search.</li>
+<li>Built the conversational chain on Azure OpenAI and used prompt engineering to reduce hallucinations.</li>
+</ul>
+<div class="tags">
+<span class="tag">Python</span>
+<span class="tag">LangChain</span>
+<span class="tag">Azure OpenAI</span>
+<span class="tag">Cosmos DB</span>
+<span class="tag">RAG</span>
+<span class="tag">NLP</span>
+</div>
 </div>
 
 <div class="project-card">
-<h3>Enterprise SaaS Systems</h3>
+<h3>GenAI Retrieval System for Epics and User Stories</h3>
+<p class="role">Randstad · Client: Booking Holdings</p>
 <p>
-Developed scalable enterprise-grade SaaS capabilities with modern React and TypeScript architecture patterns.
+A RAG system that helps employees find the right software epics and user stories.
 </p>
+<ul>
+<li>Worked with Scrum Masters, Product Owners and Architects to prepare structured epics and stories.</li>
+<li>Split documents with a JSON character text splitter and generated embeddings stored in Azure Cosmos DB.</li>
+<li>Designed a two-way routing pipeline (agentic RAG): matching questions retrieve epics and stories, and other questions go to the LLM through the OpenAI API.</li>
+</ul>
+<div class="tags">
+<span class="tag">Python</span>
+<span class="tag">LangChain</span>
+<span class="tag">OpenAI API</span>
+<span class="tag">Vector Search</span>
+<span class="tag">Agentic RAG</span>
+</div>
 </div>
 
 <div class="project-card">
-<h3>Full Stack Applications</h3>
+<h3>Buy Box and Sales Price Prediction</h3>
+<p class="role">KPMG · Amazon client</p>
 <p>
-Built responsive web applications integrating frontend experiences, backend APIs, databases, and cloud services.
+A machine learning model that predicts Buy Box and sales prices to help the client earn more revenue on Amazon.
 </p>
+<ul>
+<li>Prepared the dataset through data cleaning and preprocessing.</li>
+<li>Trained a Random Forest Regressor and evaluated it with MAE, MSE and R-squared.</li>
+<li>Automated hourly runs with a cron job and updated product selling prices from the model output.</li>
+</ul>
+<div class="tags">
+<span class="tag">Python</span>
+<span class="tag">SQL</span>
+<span class="tag">Pandas</span>
+<span class="tag">Scikit-learn</span>
+<span class="tag">Random Forest</span>
+</div>
 </div>
 
 <div class="project-card">
-<h3>Modern Web Platforms</h3>
+<h3>Customer Call Triage (Proof of Concept)</h3>
+<p class="role">Personal / assignment project</p>
 <p>
-Focused on performance, accessibility, scalability, maintainability, and production-ready engineering practices.
+Transcribes support calls and labels each one Closed, Open or Urgent.
 </p>
+<ul>
+<li>Used Whisper for speech-to-text, with Hinglish handled through its translate mode.</li>
+<li>Combined a keyword rule engine for urgency with a TF-IDF and Logistic Regression classifier.</li>
+<li>Flagged low-confidence calls for human review. Built on synthetic data.</li>
+</ul>
+<div class="tags">
+<span class="tag">Python</span>
+<span class="tag">Whisper</span>
+<span class="tag">Scikit-learn</span>
+<span class="tag">NLP</span>
 </div>
-
 </div>
-
 </div>
 </section>
 
@@ -559,7 +625,7 @@ Open to software engineering, full stack development, and modern web platform op
 
 <div class="contact-links">
 
-<a href="mailto:shaikriyaz53143@gmail.com">Email</a>
+<a href="https://mail.google.com/mail/?view=cm&to=shaikriyaz53143@gmail.com&su=Hello%20Riyaz" target="_blank" rel="noopener">Email</a>
 
 <a href="https://www.linkedin.com/in/shaikriyaz123/" target="_blank">
 LinkedIn
